@@ -3,18 +3,18 @@
 fabric-loader = "0.18.2"
 fabric-language-kotlin = "1.13.10+kotlin.2.3.20"
 
-kotlin = "2.3.0"
-kotlin-gradle-plugin = "2.3.0"
-kotlin-symbol-processor = "2.3.5"
+kotlin = "2.4.0"
+kotlin-gradle-plugin = "2.4.0"
+kotlin-symbol-processor = "2.3.11"
 
-skyblockapi = "4.2.41"
+skyblockapi = "4.3.5"
 hypixelapi = "1.0.2+build.1+mc26.1"
 
 rconfigkt = "4.0.0-beta.1"
 
 discordipc = "0.6.6"
 
-fabric-loom = "1.15-SNAPSHOT"
+fabric-loom = "1.19.7"
 
 [libraries]
 

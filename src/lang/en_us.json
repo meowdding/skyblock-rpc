@@ -45,6 +45,13 @@
             "@value": "Logo",
             "desc": "The logo that is displayed in the rich presence."
         },
+        "skyocean_text_replacements": {
+            "@value": "SkyOcean Text Replacements Compat",
+            "desc": [
+                "Enables applying your SkyOcean text replacements to lines displayed in your rich presence",
+                "<red>Requires having SkyOcean's Text Replacements enabled</red>"
+            ]
+        },
         "client_id": {
             "@value": "Client ID",
             "desc": [
