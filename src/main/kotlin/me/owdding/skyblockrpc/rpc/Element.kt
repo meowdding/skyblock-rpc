@@ -1,5 +1,6 @@
 package me.owdding.skyblockrpc.rpc
 
+import me.owdding.skyblockrpc.compat.SkyOceanCompat
 import me.owdding.skyblockrpc.config.Config
 import tech.thatgravyboat.skyblockapi.api.area.mining.GlaciteAPI
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
@@ -62,8 +63,9 @@ enum class Element(val example: String, val getter: () -> String) {
     override fun toString() = example
 
     companion object {
-        fun getPrimaryLine() = getRotation(Config.primaryLine.toList())?.getter()
-        fun getSecondaryLine() = getRotation(Config.secondaryLine.toList())?.getter()
+        private fun String?.replace(): String? = this?.let(SkyOceanCompat::replace)
+        fun getPrimaryLine() = getRotation(Config.primaryLine.toList())?.getter().replace()
+        fun getSecondaryLine() = getRotation(Config.secondaryLine.toList())?.getter().replace()
 
         private fun getRotation(elements: List<Element>): Element? = runCatching {
             val index = (System.currentTimeMillis() / 1000 / Config.timeBetweenRotations) % elements.size
