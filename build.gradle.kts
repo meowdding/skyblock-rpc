@@ -47,9 +47,9 @@ val accessWidenerFile = rootProject.file("src/main/skyblock-rpc.accesswidener")
 val loom = extensions.getByName<LoomGradleExtensionAPI>("loom")
 loom.apply {
     runConfigs["client"].apply {
-        ideConfigGenerated(true)
-        runDir = "../../run"
-        vmArg("-Dfabric.modsFolder=" + '"' + rootProject.projectDir.resolve("run/${mcVersion}Mods").absolutePath + '"')
+        generateRunConfig = true
+        runDirectory = project.file("../../run")
+        jvmArguments.add("-Dfabric.modsFolder=${mcVersion}Mods")
     }
 
     if (accessWidenerFile.exists()) {

@@ -7,6 +7,6 @@ import tech.thatgravyboat.skyblockapi.api.events.misc.AbstractModRegisterCommand
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent
 
 class RegisterRpcCommandsEvent(
-    val dispatcher: CommandDispatcher<FabricClientCommandSource>,
-    val context: CommandBuildContext,
+    dispatcher: CommandDispatcher<FabricClientCommandSource>,
+    context: CommandBuildContext,
 ) : AbstractModRegisterCommandsEvent(RegisterCommandsEvent(dispatcher, context), "sbrpc", "skyblockrpc")

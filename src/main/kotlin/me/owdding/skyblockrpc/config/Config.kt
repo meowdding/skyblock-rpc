@@ -1,32 +1,32 @@
 package me.owdding.skyblockrpc.config
 
 import com.teamresourceful.resourcefulconfig.api.types.info.ResourcefulConfigLink
-import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 import com.teamresourceful.resourcefulconfigkt.api.ConfigKt
 import me.owdding.skyblockrpc.SkyBlockRPC
+import me.owdding.skyblockrpc.compat.SkyOceanCompat
 import me.owdding.skyblockrpc.rpc.Buttons
 import me.owdding.skyblockrpc.rpc.DynamicElement
 import me.owdding.skyblockrpc.rpc.Element
 
 object Config : ConfigKt("skyblock-rpc/config") {
 
-    override val name = TranslatableValue("SkyBlock Discord Rich Presence")
-    override val description = TranslatableValue("v${SkyBlockRPC.VERSION}")
+    override val name = Literal("SkyBlock Discord Rich Presence")
+    override val description = Literal("v${SkyBlockRPC.VERSION}")
     override val links: Array<ResourcefulConfigLink> = arrayOf(
         ResourcefulConfigLink.create(
             "https://discord.gg/FsRc2GUwZR",
             "discord",
-            TranslatableValue("Discord"),
+            Literal("Discord"),
         ),
         ResourcefulConfigLink.create(
             "https://modrinth.com/mod/skyblock-rpc",
             "modrinth",
-            TranslatableValue("Modrinth"),
+            Literal("Modrinth"),
         ),
         ResourcefulConfigLink.create(
             "https://github.com/meowdding/skyblock-rpc",
             "code",
-            TranslatableValue("GitHub"),
+            Literal("GitHub"),
         ),
     )
 
@@ -60,10 +60,14 @@ object Config : ConfigKt("skyblock-rpc/config") {
         translation = "skyblockrpc.config.logo"
     }
 
+    val skyOceanTextReplacements by boolean(false) {
+        this.condition = { SkyOceanCompat.hasSkyOcean }
+        translation = "skyblockrpc.config.skyocean_text_replacements"
+    }
+
     val clientId by string("1356650867939475756") {
         translation = "skyblockrpc.config.client_id"
     }
-
 
     val debug by boolean(false) {
         translation = "skyblockrpc.config.debug"

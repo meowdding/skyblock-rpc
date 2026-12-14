@@ -20,12 +20,9 @@ class UpdateChecker(val projectSlug: String, val modContainer: ModContainer, val
         SkyBlockAPI.eventBus.register(this)
     }
 
-    private var firstLoad = true
-
     @Subscription(HypixelJoinEvent::class)
     private fun onJoinHypixel() {
-        if (!firstLoad) return
-        firstLoad = false
+        SkyBlockAPI.eventBus.unregister(this)
         CompletableFuture.runAsync {
             runBlocking {
                 checkForUpdates()

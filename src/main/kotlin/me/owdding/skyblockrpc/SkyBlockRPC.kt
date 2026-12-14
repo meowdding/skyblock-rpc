@@ -17,9 +17,10 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
+import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.TimePassed
+import tech.thatgravyboat.skyblockapi.api.events.location.SkyBlockLocationEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
-import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import tech.thatgravyboat.skyblockapi.utils.text.CommonText
@@ -61,21 +62,22 @@ object SkyBlockRPC : ClientModInitializer, Logger by LoggerFactory.getLogger("Sk
         }
     }
 
-    @Subscription
-    @TimePassed("1s")
-    private fun onTick(event: TickEvent) {
-        if (!LocationAPI.isOnSkyBlock) {
-            RPCClient.stop()
-            skyblockJoin = null
-            return
-        }
-
-        if (skyblockJoin == null) {
-            skyblockJoin = System.currentTimeMillis()
-        }
-
+    @Subscription(SkyBlockLocationEvent.Join::class)
+    private fun onSkyBlockJoin() {
+        skyblockJoin = System.currentTimeMillis()
         RPCClient.start()
+    }
 
+    @Subscription(SkyBlockLocationEvent.Leave::class)
+    private fun onSkyBlockLeave() {
+        skyblockJoin = null
+        RPCClient.stop()
+    }
+
+    @TimePassed("1s")
+    @Subscription(TickEvent::class)
+    @OnlyOnSkyBlock
+    private fun onTick() {
         RPCClient.updateActivity()
     }
 
@@ -84,6 +86,7 @@ object SkyBlockRPC : ClientModInitializer, Logger by LoggerFactory.getLogger("Sk
         LOGO_TRANSPARENT("logo_transparent", "Logo without a Sky"),
         LOGO_TRANS("logo_trans", "Logo with a transgender flag"),
         ;
+
 
         override fun toString() = displayName
     }
